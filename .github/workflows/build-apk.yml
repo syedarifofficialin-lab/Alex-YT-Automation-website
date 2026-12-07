@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   build-apk:
@@ -24,13 +25,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses & install SDK 34
+      - name: Configure Android SDK & accept licenses
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_DIR" >> $GITHUB_ENV
+          echo "sdk.dir=$SDK_DIR" > android/local.properties
+          SDKMGR="$(find "$SDK_DIR" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          if [ -n "$SDKMGR" ]; then
+            yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+            "$SDKMGR" "platform-tools" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          fi
 
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
@@ -38,7 +42,17 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle -p android assembleDebug --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle -p android assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Report build failure log if failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tail -n 100 build.log > tail_build.log || echo "No build.log" > tail_build.log
+          gh issue create --title "APK Build Log (${GITHUB_RUN_ID})" --body-file tail_build.log || true
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Alex-YT-Automation.apk

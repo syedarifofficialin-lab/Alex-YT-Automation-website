@@ -413,23 +413,38 @@ async function gen(forceRandom){
   }
 }
 
+function handleJobUpdate(j,stopFn){
+  $('jobBar').style.width=j.progress+'%';$('jobPct').textContent=j.progress+'%';$('jobMsg').textContent=j.message;
+  if(j.status==='done'){
+    stopFn();
+    $('btnGen').disabled=false;$('btnRand').disabled=false;
+    renderResults(j.results,'out');
+    loadHealth();
+    toast('Video ready ✔',3000);
+  }else if(j.status==='error'){
+    stopFn();
+    $('btnGen').disabled=false;$('btnRand').disabled=false;
+    toast('Error: '+j.message,6000);
+  }
+}
+
 function pollJob(jobId){
+  clearInterval(pollTmr);
+  if(window.EventSource){
+    const es=new EventSource(API+'/api/jobs/'+jobId+'/stream');
+    es.onmessage=e=>{try{handleJobUpdate(JSON.parse(e.data),()=>es.close())}catch(_){}};
+    es.onerror=()=>{es.close();startFallbackPoll(jobId)};
+    return;
+  }
+  startFallbackPoll(jobId);
+}
+
+function startFallbackPoll(jobId){
   clearInterval(pollTmr);
   pollTmr=setInterval(async()=>{
     try{
       const j=await api('/api/jobs/'+jobId);
-      $('jobBar').style.width=j.progress+'%';$('jobPct').textContent=j.progress+'%';$('jobMsg').textContent=j.message;
-      if(j.status==='done'){
-        clearInterval(pollTmr);
-        $('btnGen').disabled=false;$('btnRand').disabled=false;
-        renderResults(j.results,'out');
-        loadHealth();
-        toast('Video ready ✔',3000);
-      }else if(j.status==='error'){
-        clearInterval(pollTmr);
-        $('btnGen').disabled=false;$('btnRand').disabled=false;
-        toast('Error: '+j.message,6000);
-      }
+      handleJobUpdate(j,()=>clearInterval(pollTmr));
     }catch(e){clearInterval(pollTmr);$('btnGen').disabled=false;$('btnRand').disabled=false}
   },800);
 }

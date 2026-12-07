@@ -1,0 +1,16 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+python-multipart>=0.0.9
+apscheduler>=3.10.4
+tzdata>=2024.1
+edge-tts>=6.1.12
+moviepy>=1.0.3
+pillow>=10.3.0
+numpy>=1.26.0
+imageio-ffmpeg>=0.5.1
+requests>=2.32.0
+google-api-python-client>=2.140.0
+google-auth-oauthlib>=1.2.1
+google-auth-httplib2>=0.2.0

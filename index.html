@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex Automations — AI Shorts &amp; YouTube Studio</title>
+<style>
+:root{--bg:#0b0d1a;--card:#14172b;--tx:#eef0ff;--mut:#9aa0c3;--a:#7c5cff;--b:#00d4ff;--bd:#272b4a;--ok:#2ee59d;--warn:#ffb020;box-sizing:border-box}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f4f5ff;--card:#fff;--tx:#14172b;--mut:#5b6088;--bd:#dcdff5}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+canvas{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+.s{position:relative;z-index:1;display:none;min-height:100vh;padding:24px;max-width:1040px;margin:auto}.s.on{display:block;animation:f .45s}
+@keyframes f{from{opacity:0;transform:translateY(14px)}}
+nav{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:20px;gap:12px;flex-wrap:wrap}
+.g{background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 4s linear infinite}
+@keyframes s{to{background-position:200%}}
+.hero{text-align:center;padding:10vh 0 36px}.hero h1{font-size:clamp(34px,7vw,62px);margin:0 0 14px}
+.hero p{color:var(--mut);max-width:580px;margin:0 auto 28px;font-size:18px}
+button{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0;padding:11px 20px;border-radius:10px;font-weight:600;cursor:pointer;font-size:14px;transition:.2s}
+button:hover{transform:translateY(-1px);box-shadow:0 8px 24px #7c5cff44}button.o{background:none;border:1px solid var(--bd);color:var(--tx)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:32px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}.c:hover{border-color:var(--a)}
+input,select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:11px;font:inherit;margin:6px 0 12px}
+textarea{min-height:120px;resize:vertical}label{color:var(--mut);font-size:13px;display:block}
+.box{max-width:420px;margin:8vh auto}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.pick .c{cursor:pointer;text-align:center;font-size:17px}.pick .c.sel{border-color:var(--a);box-shadow:0 0 0 2px var(--a)}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .25s}
+.tag{font-size:12px;padding:4px 10px;border-radius:20px;background:var(--bd);color:var(--mut);display:inline-block}.ok{color:var(--ok)}.warn{color:var(--warn)}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--a);padding:12px 18px;border-radius:12px;z-index:99;display:none;max-width:92%}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.vid{width:100%;max-height:360px;border-radius:12px;background:#000;margin-top:10px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mut)}
+</style></head><body>
+<canvas id="cv"></canvas><div id="toast"></div>
+
+<section class="s on" id="land">
+<nav><span class="g">⚡ Alex Automations</span><span class="row" style="flex:none"><button class="o" onclick="demoDirect()">Quick Demo Studio</button><button onclick="go('auth')">Login</button></span></nav>
+<div class="hero"><h1>Welcome to <span class="g">Alex Automations</span></h1>
+<p id="tw" style="min-height:54px"></p>
+<button onclick="go('auth')">Get Started →</button> <button class="o" onclick="demoDirect()">Enter Demo Studio</button></div>
+<div class="feat" id="ft">
+<div class="c"><h3>🎬 Real AI Shorts</h3><p style="color:var(--mut)">Vertical 9:16 MP4s with Gemini scripts, neural voiceover, and captions.</p></div>
+<div class="c"><h3>🎲 Random Niche Engine</h3><p style="color:var(--mut)">Auto-picks fresh niches daily without repeating recent topics.</p></div>
+<div class="c"><h3>📺 YouTube Upload</h3><p style="color:var(--mut)">Connect your channel via OAuth2 and upload directly as Private, Unlisted, or Public.</p></div>
+<div class="c"><h3>⏰ Daily 8 PM Cron</h3><p style="color:var(--mut)">Ready for unattended scheduled daily Shorts generation and upload.</p></div>
+</div>
+</section>
+
+<section class="s" id="auth"><div class="box c">
+<h2 class="g" style="margin-top:0">Studio Login</h2>
+<div class="tabs"><button id="tu" onclick="mode('u')">User</button><button id="ta" class="o" onclick="mode('a')">Admin</button></div>
+<div id="st1"><div id="adm" style="display:none"><label>Admin username</label><input id="au" placeholder="admin"><label>Password</label><input id="ap" type="password" placeholder="Admin@123"></div>
+<label>Email or mobile</label><input id="ct" placeholder="you@gmail.com">
+<div id="pw"><label>Password</label><input id="up" type="password" placeholder="Min 6 characters"></div>
+<button id="mb" style="width:100%" onclick="go1()">Login</button>
+<p style="font-size:13px;color:var(--mut)">Demo user: demo@alex.com / Demo@123 — <span onclick="demo()" style="color:var(--b);cursor:pointer;text-decoration:underline">One-click Demo Login</span></p>
+</div>
+<button class="o" style="width:100%;margin-top:10px" onclick="go('land')">← Back</button></div></section>
+
+<section class="s" id="studio">
+<nav>
+  <span class="g">⚡ Alex Automations</span>
+  <span class="row" style="flex:none">
+    <span class="tag" id="srvTag">Checking backend…</span>
+    <span class="tag" id="plan"></span>
+    <button class="o" onclick="openLibrary()">Library</button>
+    <button class="o" id="admb" style="display:none" onclick="admin()">Admin</button>
+    <button class="o" onclick="logout()">Logout</button>
+  </span>
+</nav>
+
+<div id="offlineWarn" class="c" style="display:none;margin-top:14px;border-color:var(--warn)">
+  <b class="warn">Backend not detected on this URL.</b>
+  <p class="mono" style="margin:6px 0 0">Start the server with: python server.py — then open http://127.0.0.1:8000</p>
+</div>
+
+<div class="grid2">
+  <div class="c">
+    <div class="row" style="justify-content:space-between">
+      <h3 style="margin:0">📺 YouTube Channel</h3>
+      <span class="tag" id="ytBadge">Checking…</span>
+    </div>
+    <p id="ytInfo" style="color:var(--mut);font-size:13px;margin:10px 0"></p>
+    <div class="row">
+      <div><label>Default upload privacy</label>
+        <select id="ytPrivacy" onchange="saveBackendCfg()">
+          <option value="private">Private (Recommended)</option>
+          <option value="unlisted">Unlisted</option>
+          <option value="public">Public</option>
+        </select>
+      </div>
+      <div><label>Auto-upload on generate</label>
+        <select id="ytAuto" onchange="saveBackendCfg()">
+          <option value="true">Yes (if connected)</option>
+          <option value="false">No (save locally first)</option>
+        </select>
+      </div>
+    </div>
+    <details style="margin-top:4px">
+      <summary style="cursor:pointer;color:var(--mut);font-size:13px">Setup / Connect Google OAuth (client_secret.json)</summary>
+      <div style="margin-top:10px">
+        <label>1. Upload Google Cloud OAuth <code>client_secret.json</code> (YouTube Data API v3 enabled)</label>
+        <input id="csFile" type="file" accept=".json,application/json">
+        <div class="row">
+          <button class="o" onclick="uploadSecret()">Upload client_secret.json</button>
+          <button onclick="connectYouTube()">Connect YouTube Channel</button>
+          <button class="o" onclick="disconnectYouTube()">Disconnect</button>
+        </div>
+        <p class="mono" style="margin-top:8px">OAuth redirect URI (add to Google Cloud Console): <span id="oauthUri"></span></p>
+      </div>
+    </details>
+  </div>
+
+  <div class="c">
+    <div class="row" style="justify-content:space-between">
+      <h3 style="margin:0">✨ AI Engine Settings</h3>
+      <span class="tag" id="keyBadge">Key: checking…</span>
+    </div>
+    <label style="margin-top:10px">Neural Voice (edge-tts)</label>
+    <select id="voiceSel" onchange="saveBackendCfg()"></select>
+    <label>Gemini API Key (saved locally in data/config.json; optional — local fallback works without key)</label>
+    <div class="row">
+      <input id="gk" type="password" placeholder="Paste Gemini key (AIza...)" style="margin:0">
+      <button class="o" style="flex:none" onclick="saveGeminiKey()">Save Key</button>
+    </div>
+  </div>
+</div>
+
+<div class="c" style="margin-top:16px">
+  <div class="row" style="justify-content:space-between">
+    <h3 style="margin:0">🌐 24/7 Cloud Automation &amp; IST Schedule</h3>
+    <span class="tag" id="schedBadge">Checking…</span>
+  </div>
+  <p id="schedInfo" style="color:var(--mut);font-size:13px;margin:8px 0 12px"></p>
+  <div class="row">
+    <button id="btnSchedToggle" class="o" onclick="toggleScheduler()">Pause / Resume 24/7</button>
+    <button onclick="runScheduledNow()">▶ Run Daily Automation Now</button>
+  </div>
+  <details style="margin-top:12px">
+    <summary style="cursor:pointer;color:var(--mut);font-size:13px">Weekly IST Upload Schedule, Run Logs &amp; 24/7 Keep-Alive URL</summary>
+    <div style="margin-top:10px">
+      <p class="mono" style="margin:0 0 10px">24/7 Keep-Alive Ping URL (for UptimeRobot / Cron-job.org): <span id="pingUri"></span></p>
+      <div class="tw"><table id="schedTbl"></table></div>
+      <h4 style="margin:14px 0 6px">Recent Automated Runs</h4>
+      <div class="tw"><table id="schedLogTbl"></table></div>
+    </div>
+  </details>
+</div>
+
+<h2 style="margin-top:22px">1. Choose video format</h2>
+<div class="pick">
+  <div class="c sel" id="pS" onclick="vt('short')">📱 YouTube Short (9:16 Vertical)</div>
+  <div class="c" id="pL" onclick="vt('long')">🎞️ Long Video (16:9 Horizontal)</div>
+</div>
+
+<h3>2. Templates or Random Niche</h3>
+<div class="feat" id="tpl" style="margin-top:0"></div>
+
+<div class="c" style="margin-top:16px">
+  <div class="row">
+    <div>
+      <label>Fixed / Active Niche</label>
+      <select id="nicheSel" onchange="saveBackendCfg()"><option value="">🎲 Random Niche (Auto-rotate)</option></select>
+    </div>
+    <div id="lenw">
+      <label>Target Short length</label>
+      <select id="len"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="45">45 sec</option><option value="60">60 sec</option></select>
+    </div>
+    <div id="npw">
+      <label>Parts</label>
+      <select id="np"><option value="1" selected>1 video</option><option value="2">2 parts</option><option value="3">3 parts</option><option value="0">Auto by prompt</option></select>
+    </div>
+  </div>
+  <label>Prompt / Story / Idea (leave empty for Random Niche auto-prompt)</label>
+  <textarea id="pr" placeholder="Paste your idea, or leave blank and click 'Random Niche Auto-Generate'…"></textarea>
+  <div class="row">
+    <button id="btnGen" onclick="gen(false)">⚡ Generate MP4</button>
+    <button class="o" id="btnRand" onclick="gen(true)">🎲 Random Niche Auto-Generate</button>
+  </div>
+  <div id="jobBox" style="display:none;margin-top:14px">
+    <div class="row"><b id="jobMsg">Working…</b><span class="tag" id="jobPct" style="flex:none">0%</span></div>
+    <div class="bar"><i id="jobBar"></i></div>
+  </div>
+</div>
+
+<div id="out" style="display:grid;gap:14px;margin-top:18px"></div>
+</section>
+
+<section class="s" id="comm">
+  <nav><span class="g">Generated Video Library</span><button class="o" onclick="go('studio')">← Studio</button></nav>
+  <div class="feat" id="gal" style="margin-top:16px"></div>
+</section>
+
+<section class="s" id="adminp">
+  <nav><span class="g">Admin Panel</span><button class="o" onclick="go('studio')">← Studio</button></nav>
+  <div class="feat" id="stats"></div>
+  <h3>Registered users</h3>
+  <div class="c tw"><table id="ut"></table></div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const API=location.protocol==='file:'?'http://127.0.0.1:8000':'';
+let U=null,isA=0,vtype='short',pollTmr=null;
+const DB={g(){try{return JSON.parse(localStorage.getItem('ax')||'[]')}catch(e){return[]}},s(v){try{localStorage.setItem('ax',JSON.stringify(v))}catch(e){}}};
+let mem=DB.g();const save=()=>DB.s(mem);
+function go(i){document.querySelectorAll('.s').forEach(x=>x.classList.remove('on'));$(i).classList.add('on');scrollTo(0,0)}
+function toast(t,ms=6000){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',ms)}
+
+const L="Real AI Shorts & YouTube automation — Gemini scripts, neural voiceover, MP4 rendering & daily channel uploads.";
+let ti=0;(function t(){$('tw').textContent=L.slice(0,ti++);if(ti<=L.length)setTimeout(t,26)})();
+
+const cv=$('cv'),cx=cv.getContext('2d');let P=[];function rz(){cv.width=innerWidth;cv.height=innerHeight}rz();onresize=rz;
+for(let i=0;i<50;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});
+(function d(){cx.clearRect(0,0,cv.width,cv.height);P.forEach((p,i)=>{p.x=(p.x+p.vx+cv.width)%cv.width;p.y=(p.y+p.vy+cv.height)%cv.height;cx.fillStyle='#7c5cff77';cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill();for(let j=i+1;j<P.length;j++){const q=P[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<110){cx.strokeStyle=`rgba(0,212,255,${.16-dd/750})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});requestAnimationFrame(d)})();
+
+function mode(m){isA=m=='a';$('adm').style.display=isA?'block':'none';$('tu').className=isA?'o':'';$('ta').className=isA?'':'o'}
+async function h(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ax'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+(async()=>{if(!mem.find(u=>u.id=='demo@alex.com')){mem.push({id:'demo@alex.com',sub:true,cr:999,sh:0,lg:0,reg:Date.now(),pw:await h('Demo@123')});save()}})();
+
+function enter(u){
+  U=u;U.act=1;U.last=Date.now();save();
+  try{localStorage.setItem('ax_session',JSON.stringify({id:u.id,isA}))}catch(e){}
+  $('plan').textContent=U.sub?'PRO ♾️':'FREE';
+  $('admb').style.display=isA?'':'none';
+  go('studio');
+  loadHealth();
+}
+async function go1(){
+  if(isA){
+    if($('au').value!=='admin'||$('ap').value!=='Admin@123')return toast('Wrong admin credentials',3000);
+    return enter({id:'admin',sub:true,cr:999,sh:0,lg:0,reg:Date.now()});
+  }
+  const c=$('ct').value.trim(),p=$('up').value;
+  if(!c||p.length<6)return toast('Enter email and 6+ char password',3000);
+  let u=mem.find(x=>x.id==c);const ph=await h(p);
+  if(!u){u={id:c,sub:true,cr:999,sh:0,lg:0,reg:Date.now(),pw:ph};mem.push(u);save()}
+  else if(u.pw&&u.pw!==ph)return toast('Wrong password',3000);
+  $('up').value='';enter(u);
+}
+function demo(){mode('u');$('ct').value='demo@alex.com';$('up').value='Demo@123';go1()}
+function demoDirect(){mode('u');const u=mem.find(x=>x.id=='demo@alex.com')||{id:'demo@alex.com',sub:true,sh:0,lg:0,reg:Date.now()};enter(u)}
+function logout(){U=null;isA=0;try{localStorage.removeItem('ax_session')}catch(e){}go('land')}
+
+function vt(t){
+  vtype=t;
+  $('pS').className='c'+(t=='short'?' sel':'');
+  $('pL').className='c'+(t=='long'?' sel':'');
+  $('lenw').style.display=t=='short'?'block':'none';
+  $('npw').style.display=t=='short'?'block':'none';
+}
+
+const TPL=[
+  ["🌙 Bedtime Fable","The Golden Lantern of Whispering Woods: a gentle bedtime fairy tale about a small firefly who learns that sharing light makes the whole forest brighter.","moral_fables"],
+  ["🦊 Moral Fairy Tale","The Little Fox and the Glass Bridge: a calming moral fable about patience and keeping promises even when nobody is watching.","moral_fables"],
+  ["🕰️ Cozy Story","The Clockmaker's Quiet Gift: a cozy bedtime story about an old clockmaker who traded riches for moments of kindness.","moral_fables"],
+  ["🌌 Space Facts","3 mind-blowing facts about black holes and time dilation that sound like sci-fi.","space_cosmos"],
+  ["🧠 Mind Tricks","3 subtle psychology tricks that immediately make people listen to you.","psychology_mind"],
+  ["📖 Moral Story","A short story about a carpenter's final house that teaches an unforgettable lesson.","moral_parable"]
+];
+$('tpl').innerHTML=TPL.map((t,i)=>`<div class="c" style="cursor:pointer" onclick="useT(${i})"><b>${t[0]}</b><p style="color:var(--mut);font-size:13px">${t[1]}</p></div>`).join('');
+function useT(i){$('pr').value=TPL[i][1];$('nicheSel').value=TPL[i][2];$('pr').scrollIntoView({behavior:'smooth'})}
+
+async function api(path,opts={}){
+  const r=await fetch(API+path,opts);
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.detail||('HTTP '+r.status));
+  return j;
+}
+
+async function loadHealth(){
+  try{
+    const h=await api('/api/health');
+    $('offlineWarn').style.display='none';
+    $('srvTag').textContent='Backend Online ✔';$('srvTag').className='tag ok';
+    const ns=$('nicheSel');
+    if(ns.options.length<=1){
+      h.niches.forEach(n=>{const o=document.createElement('option');o.value=n.id;o.textContent=n.name;ns.appendChild(o)});
+    }
+    ns.value=h.config.default_niche||'moral_fables';
+    const vs=$('voiceSel');
+    if(!vs.options.length){
+      h.voices.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;vs.appendChild(o)});
+    }
+    vs.value=h.config.voice;
+    $('ytPrivacy').value=h.config.youtube_privacy||'private';
+    $('ytAuto').value=String(Boolean(h.config.auto_upload_youtube));
+    $('keyBadge').textContent=h.config.has_gemini_key?('Gemini Key: '+h.config.gemini_key_masked):'No Gemini Key (Local Mode)';
+    $('keyBadge').className='tag '+(h.config.has_gemini_key?'ok':'');
+    renderYtStatus(h.youtube);
+    if(h.scheduler)renderScheduler(h.scheduler);
+  }catch(e){
+    $('offlineWarn').style.display='block';
+    $('srvTag').textContent='Backend Offline';$('srvTag').className='tag warn';
+  }
+}
+
+function renderScheduler(sc){
+  const b=$('schedBadge'),info=$('schedInfo'),btn=$('btnSchedToggle');
+  b.textContent=sc.enabled?'Active 24/7 ✔':'Paused';
+  b.className='tag '+(sc.enabled?'ok':'warn');
+  btn.textContent=sc.enabled?'⏸ Pause 24/7 Schedule':'▶ Resume 24/7 Schedule';
+  info.textContent=`IST Clock: ${sc.ist_now} · ${sc.enabled && sc.next_run ? 'Next upload: '+sc.next_run : 'Scheduler paused'}`;
+  $('schedTbl').innerHTML='<tr><th>Day</th><th>Time (IST)</th><th>Window</th><th>Priority</th><th>Next Run</th></tr>'+(sc.schedule||[]).map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.time_ist)}</td><td>${esc(r.window)}</td><td>${esc(r.priority)}</td><td>${esc(r.next_run||'—')}</td></tr>`).join('');
+  const logs=sc.logs||[];
+  $('schedLogTbl').innerHTML=logs.length?('<tr><th>Time (IST)</th><th>Trigger</th><th>Status</th><th>Result</th></tr>'+logs.map(l=>`<tr><td>${esc(l.time_ist)}</td><td>${esc(l.trigger)}</td><td>${esc(l.status)}</td><td>${l.youtube_url?`<a href="${esc(l.youtube_url)}" target="_blank" style="color:var(--ok)">${esc(l.title||'Watch ↗')}</a>`:esc(l.title||l.note)}</td></tr>`).join('')):'<tr><td style="color:var(--mut)">No automated runs logged yet.</td></tr>';
+}
+
+async function toggleScheduler(){
+  try{
+    const cur=$('schedBadge').textContent.includes('Active');
+    const sc=await api('/api/scheduler/toggle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:!cur})});
+    renderScheduler(sc);
+    toast(sc.enabled?'24/7 Scheduler resumed ✔':'24/7 Scheduler paused',3000);
+  }catch(e){toast('Scheduler toggle failed: '+e.message,3500)}
+}
+
+async function runScheduledNow(){
+  $('btnGen').disabled=true;$('btnRand').disabled=true;
+  $('jobBox').style.display='block';$('jobBar').style.width='8%';$('jobPct').textContent='8%';$('jobMsg').textContent='Running daily automation…';
+  try{
+    const res=await api('/api/scheduler/run-now',{method:'POST'});
+    pollJob(res.job_id);
+  }catch(e){
+    $('btnGen').disabled=false;$('btnRand').disabled=false;
+    toast('Run failed: '+e.message,4500);
+  }
+}
+
+function renderYtStatus(yt){
+  const b=$('ytBadge'),info=$('ytInfo');
+  if(yt.connected){
+    b.textContent='Connected ✔';b.className='tag ok';
+    info.textContent=`Channel: ${yt.channel_title || 'Connected'} (${yt.subscribers || 0} subscribers)`;
+  }else if(yt.has_client_secret){
+    b.textContent='Ready to Connect';b.className='tag warn';
+    info.textContent='client_secret.json found. Click "Connect YouTube Channel" below to authorize.';
+  }else{
+    b.textContent='Not Connected';b.className='tag';
+    info.textContent=yt.error||'Upload Google OAuth client_secret.json to connect your YouTube channel.';
+  }
+}
+
+async function saveBackendCfg(){
+  try{
+    await api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      voice:$('voiceSel').value,
+      default_niche:$('nicheSel').value,
+      youtube_privacy:$('ytPrivacy').value,
+      auto_upload_youtube:$('ytAuto').value==='true'
+    })});
+    toast('Settings saved ✔',2000);
+  }catch(e){toast('Could not save settings: '+e.message,3500)}
+}
+
+async function saveGeminiKey(){
+  const k=$('gk').value.trim();if(!k)return toast('Paste a Gemini API key first',2500);
+  try{
+    const c=await api('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gemini_api_key:k})});
+    $('gk').value='';
+    $('keyBadge').textContent='Gemini Key: '+c.gemini_key_masked;$('keyBadge').className='tag ok';
+    toast('Gemini API key saved locally ✔',2500);
+  }catch(e){toast(e.message,3500)}
+}
+
+async function uploadSecret(){
+  const f=$('csFile').files[0];if(!f)return toast('Choose client_secret.json first',2500);
+  const fd=new FormData();fd.append('file',f);
+  try{
+    const yt=await api('/api/youtube/upload-secret',{method:'POST',body:fd});
+    renderYtStatus(yt);toast('client_secret.json uploaded ✔ Click Connect YouTube Channel.',4000);
+  }catch(e){toast(e.message,4500)}
+}
+
+async function connectYouTube(){
+  try{
+    const r=await api('/api/youtube/auth-url');
+    location.href=r.auth_url;
+  }catch(e){toast(e.message,4500)}
+}
+
+async function disconnectYouTube(){
+  try{
+    const yt=await api('/api/youtube/disconnect',{method:'POST'});
+    renderYtStatus(yt);toast('YouTube disconnected',2500);
+  }catch(e){toast(e.message,3500)}
+}
+
+async function gen(forceRandom){
+  const prompt=$('pr').value.trim();
+  const nicheId=$('nicheSel').value;
+  const randomNiche=forceRandom||(!prompt&&!nicheId);
+  $('btnGen').disabled=true;$('btnRand').disabled=true;
+  $('jobBox').style.display='block';$('jobBar').style.width='8%';$('jobPct').textContent='8%';$('jobMsg').textContent='Starting pipeline…';
+  try{
+    const res=await api('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      prompt,
+      video_type:vtype,
+      short_seconds:+$('len').value,
+      num_parts:vtype=='short'?+$('np').value:1,
+      niche_id:nicheId,
+      random_niche:randomNiche,
+      gemini_api_key:$('gk').value.trim(),
+      voice:$('voiceSel').value,
+      auto_upload:$('ytAuto').value==='true',
+      privacy:$('ytPrivacy').value
+    })});
+    pollJob(res.job_id);
+  }catch(e){
+    $('btnGen').disabled=false;$('btnRand').disabled=false;
+    toast('Generation failed: '+e.message,5000);
+  }
+}
+
+function pollJob(jobId){
+  clearInterval(pollTmr);
+  pollTmr=setInterval(async()=>{
+    try{
+      const j=await api('/api/jobs/'+jobId);
+      $('jobBar').style.width=j.progress+'%';$('jobPct').textContent=j.progress+'%';$('jobMsg').textContent=j.message;
+      if(j.status==='done'){
+        clearInterval(pollTmr);
+        $('btnGen').disabled=false;$('btnRand').disabled=false;
+        renderResults(j.results,'out');
+        loadHealth();
+        toast('Video ready ✔',3000);
+      }else if(j.status==='error'){
+        clearInterval(pollTmr);
+        $('btnGen').disabled=false;$('btnRand').disabled=false;
+        toast('Error: '+j.message,6000);
+      }
+    }catch(e){clearInterval(pollTmr);$('btnGen').disabled=false;$('btnRand').disabled=false}
+  },800);
+}
+
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function renderResults(items,containerId){
+  const box=$(containerId);box.innerHTML='';
+  if(!items.length){box.innerHTML='<p class="tag">No videos generated yet.</p>';return}
+  items.forEach(r=>{
+    const d=document.createElement('div');d.className='c';
+    const ytLink=r.youtube_url?`<a href="${esc(r.youtube_url)}" target="_blank" style="color:var(--ok)">Watch on YouTube ↗</a>`:`<span class="tag">${esc(r.youtube_status||'not_uploaded')}</span>`;
+    d.innerHTML=`
+      <div class="row" style="justify-content:space-between">
+        <div><b>${esc(r.title)}</b><div class="mono">${esc(r.niche)} · ${esc(r.resolution)} · ${esc(r.duration_seconds)}s · ${esc(r.script_source)}</div></div>
+        <div class="row" style="flex:none">
+          ${ytLink}
+          <a href="${API+esc(r.video_url)}" download="${esc(r.file_name)}"><button class="o" type="button">⬇ MP4</button></a>
+          <button type="button" onclick="uploadOne('${esc(r.id)}',this)">Upload to YouTube</button>
+        </div>
+      </div>
+      <video class="vid" controls preload="metadata" src="${API+esc(r.video_url)}"></video>
+      <p style="color:var(--mut);font-size:13px;white-space:pre-wrap;margin-bottom:0">${esc(r.description)}</p>
+    `;
+    box.appendChild(d);
+  });
+}
+
+async function uploadOne(id,btn){
+  btn.disabled=true;btn.textContent='Uploading…';
+  try{
+    const r=await api('/api/upload/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({privacy:$('ytPrivacy').value})});
+    toast('Uploaded to YouTube ✔ '+r.upload.url,6000);
+    btn.textContent='Uploaded ✔';
+    if($('comm').classList.contains('on'))openLibrary();
+  }catch(e){
+    btn.disabled=false;btn.textContent='Upload to YouTube';
+    toast('Upload failed: '+e.message,5500);
+  }
+}
+
+async function openLibrary(){
+  go('comm');
+  try{
+    const items=await api('/api/outputs');
+    renderResults(items,'gal');
+  }catch(e){$('gal').innerHTML='<p class="tag warn">Start backend server.py to load library.</p>'}
+}
+
+function admin(){
+  mem=DB.g();go('adminp');
+  $('stats').innerHTML=`<div class="c"><h3>${mem.length}</h3>Users</div>`;
+  $('ut').innerHTML='<tr><th>User</th><th>Plan</th></tr>'+mem.map(u=>`<tr><td>${esc(u.id)}</td><td>${u.sub?'Pro':'Free'}</td></tr>`).join('');
+}
+
+(function init(){
+  const base=(location.protocol==='file:'?'http://127.0.0.1:8000':location.origin);
+  if($('oauthUri'))$('oauthUri').textContent=base+'/api/youtube/oauth2callback';
+  if($('pingUri'))$('pingUri').textContent=base+'/api/ping';
+  const qs=new URLSearchParams(location.search);
+  const sess=localStorage.getItem('ax_session');
+  if(sess){try{const s=JSON.parse(sess);isA=Boolean(s.isA);enter({id:s.id||'demo@alex.com',sub:true})}catch(e){}}
+  if(qs.get('yt_connected')){toast('YouTube channel connected ✔',4000);history.replaceState({},'','/')}
+  if(qs.get('yt_error')){toast('YouTube auth error: '+qs.get('yt_error'),6000);history.replaceState({},'','/')}
+})();
+</script></body></html>

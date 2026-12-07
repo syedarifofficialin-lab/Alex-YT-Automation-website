@@ -1,0 +1,14 @@
+name: Keep 24/7 Studio Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.STUDIO_URL != '' }}
+    steps:
+      - name: Ping Studio /api/ping
+        run: curl -fsS --max-time 20 "${{ vars.STUDIO_URL }}/api/ping"

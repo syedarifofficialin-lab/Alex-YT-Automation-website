@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+data/
+outputs/
+*TEMP_MPY*

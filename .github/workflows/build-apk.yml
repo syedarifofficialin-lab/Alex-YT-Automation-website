@@ -51,8 +51,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          tail -n 100 build.log > tail_build.log || echo "No build.log" > tail_build.log
-          gh issue create --title "APK Build Log (${GITHUB_RUN_ID})" --body-file tail_build.log || true
+          tail -n 80 build.log > tail_build.log || echo "No build.log" > tail_build.log
+          gh release delete build-error-log -y >/dev/null 2>&1 || true
+          gh release create build-error-log tail_build.log --prerelease --title "Build Error Log" --notes-file tail_build.log || true
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Alex-YT-Automation.apk

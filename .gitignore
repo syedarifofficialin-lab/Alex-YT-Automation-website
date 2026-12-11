@@ -4,6 +4,3 @@ __pycache__/
 data/
 outputs/
 *TEMP_MPY*
-android/.gradle/
-android/build/
-android/app/build/

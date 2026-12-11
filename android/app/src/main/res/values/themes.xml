@@ -1,9 +1,0 @@
-<resources>
-    <style name="Theme.AlexYT" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="colorPrimary">#7C5CFF</item>
-        <item name="colorPrimaryDark">#0B0D1A</item>
-        <item name="colorAccent">#00D4FF</item>
-        <item name="android:statusBarColor">#0B0D1A</item>
-        <item name="android:navigationBarColor">#0B0D1A</item>
-    </style>
-</resources>
